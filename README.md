@@ -49,7 +49,7 @@ docker-compose exec app php artisan import:news {rss-url}
     <td align="center"><b>📝 Article Detail</b></td>
   </tr>
   <tr>
-    <td><img src="https://gitlab.com/younes8102/blog/-/raw/main/public/images/screenshots/home.png" width="100%" /></td>
+    <td><img src="public/images/screenshots/home.png" width="100%" /></td>
     <td><img src="https://gitlab.com/younes8102/blog/-/raw/main/public/images/screenshots/news-page.png" width="100%" /></td>
   </tr>
   <tr>
