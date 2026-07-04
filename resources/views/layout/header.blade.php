@@ -5,7 +5,7 @@
         <div class="logo-text">فایرنیوز</div>
     </div>
 
-    <nav>
+    <nav id="mainNav">
         <ul class="nav-links">
             @forelse($menus as $menu)
                 <li>
@@ -47,5 +47,43 @@
             </a>
         </div>
     </nav>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 </header>
 
+<script>
+    (function () {
+        const toggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('mainNav');
+        if (!toggle || !nav) return;
+
+        toggle.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('is-open');
+            toggle.classList.toggle('is-active', isOpen);
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.body.classList.toggle('nav-locked', isOpen);
+        });
+
+        nav.querySelectorAll('.nav-links a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                nav.classList.remove('is-open');
+                toggle.classList.remove('is-active');
+                toggle.setAttribute('aria-expanded', 'false');
+                document.body.classList.remove('nav-locked');
+            });
+        });
+
+        var header = document.querySelector('header');
+        if (header) {
+            var onScroll = function () {
+                header.classList.toggle('is-scrolled', window.scrollY > 10);
+            };
+            document.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+    })();
+</script>
