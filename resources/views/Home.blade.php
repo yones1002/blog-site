@@ -4,33 +4,43 @@
     <link href="{{ asset('css/front/blog/list-blog.css') }}" rel="stylesheet">
     <!-- ===== HERO SECTION ===== -->
     <section class="hero-section">
+        <div class="hero-media">
+            <img src="{{ $slider->cover_url ?? '' }}" alt="{{ $slider->title ?? '' }}">
+            <div class="hero-overlay"></div>
+        </div>
+
         <div class="hero-content">
+            <a href="{{ route('category.show', ['slug' => $slider->category->slug ?? 'test'])}}" class="hero-badge">
+                {{$slider->category->fa_name ?? 'موجود نیست'}}
+            </a>
+
             <h1 class="hero-title">{{$slider->title ?? 'موجود نیست'}}</h1>
-            <p class="hero-excerpt"
-               style="font-size: 18px; line-height: 1.8; color: rgba(255,255,255,0.6); margin-top: 20px;">
-                {{$slider->short_detail ?? 'موجود نیست'}}
-            </p>
+
+            <p class="hero-excerpt">{{$slider->short_detail ?? 'موجود نیست'}}</p>
+
             <div class="hero-meta">
                 <div class="meta-item">
                     <span class="meta-label">نویسنده</span>
                     <span class="meta-value">{{$slider->user->name ?? 'موجود نیست'}}</span>
                 </div>
+                <span class="meta-divider"></span>
                 <div class="meta-item">
                     <span class="meta-label">تاریخ</span>
                     <span class="meta-value">{{$slider->share_time ?? 'موجود نیست'}}</span>
                 </div>
+                <span class="meta-divider"></span>
                 <div class="meta-item">
                     <span class="meta-label">مدت</span>
                     <span class="meta-value">۱ دقیقه</span>
                 </div>
             </div>
-            <a href="{{ route('category.show', ['slug' => $slider->category->slug ?? 'test'])}}">
-                <span class="hero-badge">{{$slider->category->fa_name ?? 'موجود نیست'}}</span>
+
+            <a href="{{ route('blogs.show',[$slider->type ?? 'test', $slider->slug ?? 'test']) }}" class="btn-primary hero-cta">
+                مطالعه مقاله
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
             </a>
-            <a href="{{ route('blogs.show',[$slider->type ?? 'test', $slider->slug ?? 'test']) }}" class="btn-primary">نمایش</a>
-        </div>
-        <div class="hero-image">
-            <img src="{{ $slider->cover_url ?? '' }}" alt="{{ $slider->title ?? '' }}">
         </div>
     </section>
 
